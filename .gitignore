@@ -1,0 +1,38 @@
+.venv/
+venv/
+.conda/
+envs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# Local configuration and credentials
+/AGENTS.md
+.env
+.env.*
+!.env.example
+.condarc
+*.pem
+*.key
+
+# Local reference project (not shared)
+/animal-movement-summary-and-stationarity-analysis-2.0.0/
+
+# Generated results (data/ is shared through Git LFS)
+outputs/
+logs/
+
+# Local editor state
+.idea/
+*.code-workspace
+Thumbs.db
+.DS_Store
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
