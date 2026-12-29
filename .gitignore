@@ -38,3 +38,4 @@ Thumbs.db
 .RData
 .Ruserdata
 data/database-design.md
+/backend/raw-data.md
