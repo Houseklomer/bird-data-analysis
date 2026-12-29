@@ -1,3 +1,11 @@
 {
-  "data_dir": "data"
+  "data_dir": "data",
+  "database": {
+    "host": "82.156.166.2",
+    "port": 25432,
+    "dbname": "bird_data",
+    "user": "bird_user",
+    "sslmode": "require",
+    "password": "a5a39273b958b6153f47ea611cb5dba13e9c22f2ba7666180357a13ee32f2957"
+  }
 }

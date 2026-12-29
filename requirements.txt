@@ -1,3 +1,4 @@
 # Python 第三方依赖。
 # 安装命令：python -m pip install -r requirements.txt
 rdata==1.1.0
+psycopg[binary]>=3.2,<4
