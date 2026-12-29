@@ -28,6 +28,7 @@ outputs/
 logs/
 
 # Local editor state
+/.vscode/settings.json
 .idea/
 *.code-workspace
 Thumbs.db
