@@ -14,14 +14,56 @@ cd bird-data-analysis
 
 `data/` 使用 Git LFS 管理。如果克隆后看到的是 LFS 指针而非完整数据，在仓库根目录执行 `git lfs pull`。
 
+## 本地查看雁类数据概览
+
+前端使用 Vue 3 和 Vite，后端使用 Python。以下命令均在仓库根目录运行。请先在 `bird-data` 环境中安装 `requirements.txt` 的依赖，并确保本机 `config.json` 的 `database` 连接参数指向已建表的 PostgreSQL 数据库。请勿提交数据库凭据。
+
+**首次准备前端**（Windows，已验证 Node.js 24）。安装 Node.js 后，运行以下命令安装前端依赖并生成 `frontend/dist/`。依赖目录与构建结果不提交到 Git。
+
+```powershell
+conda run --no-capture-output -n bird-data npm.cmd --prefix frontend ci
+conda run --no-capture-output -n bird-data npm.cmd --prefix frontend run build
+```
+
+**日常启动**只需一条命令。
+
+```powershell
+conda run --no-capture-output -n bird-data python backend/app.py
+```
+
+打开 [雁类数据概览](http://127.0.0.1:8000/)，点击“刷新数据”可重新查询。按 Ctrl+C 停止服务。
+
+页面通过 `GET /api/summary` 只读查询各物种的入库行数。GPS 定位包含缺坐标的记录，停留事件包含全部停留类型，物种观测按 eBird 和 GBIF 各自的记录计数，不跨平台去重。
+
+### 修改 Vue 页面
+
+保持 Python 服务运行，在另一个终端启动 Vite。
+
+```powershell
+conda run --no-capture-output -n bird-data npm.cmd --prefix frontend run dev
+```
+
+打开 [开发预览](http://127.0.0.1:5173/)，保存 Vue 文件后可直接看到变化。Vite 会把 `/api` 请求转发给 8000 端口的 Python 服务。修改完成后重新运行上面的 `run build` 命令，刷新 8000 端口的页面即可看到新版。若依赖清单发生变化，先重新运行 `ci`。
+
 ## 项目文件
 
 ```text
 bird-data-analysis/
 ├── backend/
+│   ├── app.py              # 本地网页和只读统计接口
 │   ├── settings.py         # 读取配置并提供路径变量
 │   └── list_data_files.py  # 测试占位代码，列出 CSV 和 TXT 数据文件
-├── config.json             # 数据目录配置
+├── frontend/
+│   ├── index.html          # 网页入口
+│   ├── package.json        # 前端依赖和运行命令
+│   ├── vite.config.js      # Vue 插件和开发代理
+│   └── src/
+│       ├── main.js         # 挂载 Vue 应用
+│       ├── App.vue         # 概览页面和统计查询
+│       ├── style.css       # 页面样式
+│       └── components/
+│           └── SummaryTable.vue  # 物种统计表格
+├── config.json             # 数据目录和本地数据库配置
 ├── data/
 │   ├── ebird/
 │   ├── Ecological Informatics/
